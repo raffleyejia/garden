@@ -1,0 +1,28 @@
+{
+ "candidates": [
+  "Case-based reasoning systems for problem-solving, design, and knowledge retrieval applications",
+  "Memory models and case retrieval techniques for reasoning and creative problem solving",
+  "Adaptive case-based learning approaches combining symbolic and continuous representations for autonomous systems"
+ ],
+ "raw": "{\"candidates\": [\"Case-based reasoning systems for problem-solving, design, and knowledge retrieval applications\", \"Memory models and case retrieval techniques for reasoning and creative problem solving\", \"Adaptive case-based learning approaches combining symbolic and continuous representations for autonomous systems\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1143,
+  "output_tokens": 58,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 200,
+ "prompt": "Below are 10 representative documents (out of 200 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: Creative Design: Reasoning and Understanding  \tAbstract: This paper investigates memory issues that influence long- term creative problem solving and design activity, taking a case-based reasoning perspective. Our exploration is based on a well-documented example: the invention of the telephone by Alexander Graham Bell. We abstract Bell's reasoning and understanding mechanisms that appear time and again in long-term creative design. We identify that the understanding mechanism is responsi\n\n[Document 2] Title: Preparing Case Retrieval Nets for Distributed Processing  \tAbstract: In this paper, we discuss two approaches of applying the memory model of Case Retrieval Nets to applications where a distributed processing of information is required. For this, we distinguish two types of such applications, namely (a) the case of distributed case libraries and (b) the case of distributed cases. While a solution to the former is straightforward, the latter requires an extension to Case Retrieval Nets whi\n\n[Document 3] Title: Fish and Shrink. A next step towards e-cient case retrieval in large scaled case bases  \tAbstract: Keywords: Case-Based Reasoning, case retrieval, case representation This paper deals with the retrieval of useful cases in case-based reasoning. It focuses on the questions of what \"useful\" could mean and how the search for useful cases can be organized. We present the new search algorithm Fish and Shrink that is able to search quickly through the case base, even if the aspects that deflne u\n\n[Document 4] Title: CBR on Semi-structured Documents: The ExperienceBook and the FAllQ Project  \tAbstract: In this article, we present a case-based approach on flexible query answering systems in two different application areas: The ExperienceBook supports technical diagnosis in the field of system administration. In the FAllQ project we use our CBR system for document retrieval in an industrial setting. The objective of these systems is to manage knowledge stored in less structured documents. The internal c\n\n[Document 5] Title: Continuous Case-Based Reasoning  \tAbstract: Case-based reasoning systems have traditionally been used to perform high-level reasoning in problem domains that can be adequately described using discrete, symbolic representations. However, many real-world problem domains, such as autonomous robotic navigation, are better characterized using continuous representations. Such problem domains also require continuous performance, such as online sensorimotor interaction with the environment, and c\n\n[Document 6] Title: A theory of questions and question asking  \tAbstract:  \n\n[Document 7] Title: Distributed Representations and Nested Compositional Structure  \t\n\n[Document 8] Title: Towards More Creative Case-Based Design Systems  \tAbstract: Case-based reasoning (CBR) has a great deal to offer in supporting creative design, particularly processes that rely heavily on previous design experience, such as framing the problem and evaluating design alternatives. However, most existing CBR systems are not living up to their potential. They tend to adapt and reuse old solutions in routine ways, producing robust but uninspired results. Little research effort has been directe\n\n[Document 9] Title: MULTISTRATEGY LEARNING IN REACTIVE CONTROL SYSTEMS FOR AUTONOMOUS ROBOTIC NAVIGATION  \tAbstract: This paper presents a self-improving reactive control system for autonomous robotic navigation. The navigation module uses a schema-based reactive control system to perform the navigation task. The learning module combines case-based reasoning and reinforcement learning to continuously tune the navigation system through experience. The case-based reasoning component perceives and characterizes\n\n[Document 10] Title: Is analogical problem solving always analogical? The case for imitation. Second draft Is analogical problem\tAbstract: HCRL Technical Report 97 By \n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}

@@ -1,0 +1,28 @@
+{
+ "candidates": [
+  "Case-based reasoning and analogical problem-solving systems for knowledge retrieval and matching",
+  "Neural network architectures and recurrent models for language learning and sequence prediction",
+  "Knowledge representation and retrieval methods for efficient analogical reasoning in AI systems"
+ ],
+ "raw": "{\"candidates\": [\"Case-based reasoning and analogical problem-solving systems for knowledge retrieval and matching\", \"Neural network architectures and recurrent models for language learning and sequence prediction\", \"Knowledge representation and retrieval methods for efficient analogical reasoning in AI systems\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1188,
+  "output_tokens": 58,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 113,
+ "prompt": "Below are 10 representative documents (out of 113 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: Using Prior Knowledge in an NNPDA to Learn Context-Free Languages  \tAbstract: Although considerable interest has been shown in language inference and automata induction using recurrent neural networks, success of these models has mostly been limited to regular languages. We have previously demonstrated that Neural Network Pushdown Automaton (NNPDA) model is capable of learning deterministic context-free languages (e.g., a n b n and parenthesis languages) from examples. However, the learni\n\n[Document 2] Title: Reasoning with Portions of Precedents  \tAbstract: This paper argues that the task of matching in case-based reasoning can often be improved by comparing new cases to portions of precedents. An example is presented that illustrates how combining portions of multiple precedents can permit new cases to be resolved that would be indeterminate if new cases could only be compared to entire precedents. A system that uses of portions of precedents for legal analysis in the domain of Texas worker'\n\n[Document 3] Title: Conceptual Analogy: Conceptual clustering for informed and efficient analogical reasoning  \tAbstract: Conceptual analogy (CA) is a general approach that applies conceptual clustering and concept representations to facilitate the efficient use of past experiences (cases) during analogical reasoning (Borner 1995). The approach was developed and implemented in SYN* (see also (Borner 1994, Borner and Faauer 1995)) to support the design of supply nets in building engineering. This paper sketch\n\n[Document 4] Title: Systematic Evaluation of Design Decisions in CBR Systems  \tAbstract: Two important goals in the evaluation of an AI theory or model are to assess the merit of the design decisions in the performance of an implemented computer system and to analyze the impact in the performance when the system faces problem domains with different characteristics. This is particularly difficult in case-based reasoning systems because such systems are typically very complex, as are the tasks and domains in w\n\n[Document 5] Title: Case Retrieval Nets: Foundations, Properties,  \tAbstract: Implementation, and Results \n\n[Document 6] Title: A Delay Damage Model Selection Algorithm for NARX Neural Networks  \tAbstract: Recurrent neural networks have become popular models for system identification and time series prediction. NARX (Nonlinear AutoRegressive models with eXogenous inputs) neural network models are a popular subclass of recurrent networks and have been used in many applications. Though embedded memory can be found in all recurrent network models, it is particularly prominent in NARX models. We show that using intell\n\n[Document 7] Title: Use of Analogy in Automated Theorem Proving  \tAbstract: Technical Report ATP-90, Artificial Intelligence Laboratory, University of Texas at Austin. \n\n[Document 8] Title: Massively Parallel Matching of Knowledge Structures  \tAbstract: As knowledge bases used for AI systems increase in size, access to relevant information is the dominant factor in the cost of inference. This is especially true for analogical (or case-based) reasoning, in which the ability of the system to perform inference is dependent on efficient and flexible access to a large base of exemplars (cases) judged likely to be relevant to solving a problem at hand. In this chapter we discuss a\n\n[Document 9] Title: Concept Learning and Heuristic Classification in Weak-Theory Domains 1  \t\n\n[Document 10] Title: In  Estimating analogical similarity by dot-products of Holographic Reduced Representations.  \tAbstract: Models of analog retrieval require a computationally cheap method of estimating similarity between a probe and the candidates in a large pool of memory items. The vector dot-product operation would be ideal for this purpose if it were possible to encode complex structures as vector representations in such a way that the superficial similarity of vector representations reflected underly\n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}

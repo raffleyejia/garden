@@ -1,0 +1,27 @@
+{
+ "candidates": [
+  "Stability analysis and feedback control of nonlinear dynamical systems",
+  "Input-to-state stability and robust stabilization of discrete and continuous systems",
+  "Lyapunov methods for asymptotic stability in neural networks and control systems"
+ ],
+ "raw": "{\"candidates\": [\"Stability analysis and feedback control of nonlinear dynamical systems\", \"Input-to-state stability and robust stabilization of discrete and continuous systems\", \"Lyapunov methods for asymptotic stability in neural networks and control systems\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1155,
+  "output_tokens": 58,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 152,
+ "prompt": "Below are 10 representative documents (out of 152 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: Input to State Stabilizability for Parameterized Families of Systems Key Words: Nonlinear stability, Robust control,\t\n\n[Document 2] Title: Minimax and Hamiltonian Dynamics of Excitatory-Inhibitory Networks  \tAbstract: A Lyapunov function for excitatory-inhibitory networks is constructed. The construction assumes symmetric interactions within excitatory and inhibitory populations of neurons, and antisymmetric interactions between populations. The Lyapunov function yields sufficient conditions for the global asymptotic stability of fixed points. If these conditions are violated, limit cycles may be stable. The relations of the\n\n[Document 3] Title: Algebraic Transformations of Objective Functions  \tAbstract: Many neural networks can be derived as optimization dynamics for suitable objective functions. We show that such networks can be designed by repeated transformations of one objective into another with the same fixpoints. We exhibit a collection of algebraic transformations which reduce network cost and increase the set of objective functions that are neurally implementable. The transformations include simplification of products \n\n[Document 4] Title: In Search Of Articulated Attractors  \tAbstract: Recurrent attractor networks offer many advantages over feed-forward networks for the modeling of psychological phenomena. Their dynamic nature allows them to capture the time course of cognitive processing, and their learned weights may often be easily interpreted as soft constraints between representational components. Perhaps the most significant feature of such networks, however, is their ability to facilitate generalization by enforcing\n\n[Document 5] Title: Global Stabilization of Linear Discrete-Time Systems with Bounded Feedback  \tAbstract: This paper deals with the problem of global stabilization of linear discrete time systems by means of bounded feedback laws. The main result proved is an analog of one proved for the continuous time case by the authors, and shows that such stabilization is possible if and only if the system is stabilizable with arbitrary controls and the transition matrix has spectral radius less or equal to one. The pr\n\n[Document 6] Title: FEEDBACK STABILIZATION USING TWO-HIDDEN-LAYER NETS  \tAbstract: This paper compares the representational capabilities of one hidden layer and two hidden layer nets consisting of feedforward interconnections of linear threshold units. It is remarked that for certain problems two hidden layers are required, contrary to what might be in principle expected from the known approximation theorems. The differences are not based on numerical accuracy or number of units needed, nor on capabilities f\n\n[Document 7] Title: Automated Highway System  \tAbstract: ALVINN (Autonomous Land Vehicle in a Neural Net) is a Backpropagation trained neural network which is capable of autonomously steering a vehicle in road and highway environments. Although ALVINN is fairly robust, one of the problems with it has been the time it takes to train. As the vehicle is capable of on-line learning, the driver has to drive the car for about 2 minutes before the network is capable of autonomous operation. One reason for this is t\n\n[Document 8] Title: CABeN: A Collection of Algorithms for Belief Networks  Correspond with:  \tAbstract: Portions of this report have been published in the Proceedings of the Fifteenth Annual Symposium on Computer Applications in Medical Care (November, 1991). \n\n[Document 9] Title: New Characterizations of Input to State Stability  \tAbstract: We present new characterizations of the Input to State Stability property. As a consequence of these results, we show the equivalence between the ISS property and several (apparent) variations proposed in the literature. \n\n[Document 10] Title: Input-Output Analysis of Feedback Loops with Saturation Nonlinearities  \t\n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}

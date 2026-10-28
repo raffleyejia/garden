@@ -1,0 +1,28 @@
+{
+ "candidates": [
+  "Nonparametric statistical methods combining wavelets, splines, and Bayesian inference for function estimation and regression",
+  "Wavelet shrinkage and smoothing spline techniques for adaptive nonparametric regression and denoising",
+  "Bayesian approaches to adaptive regression including MARS and wavelet-based function estimation from noisy data"
+ ],
+ "raw": "{\"candidates\": [\"Nonparametric statistical methods combining wavelets, splines, and Bayesian inference for function estimation and regression\", \"Wavelet shrinkage and smoothing spline techniques for adaptive nonparametric regression and denoising\", \"Bayesian approaches to adaptive regression including MARS and wavelet-based function estimation from noisy data\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1210,
+  "output_tokens": 81,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 44,
+ "prompt": "Below are 10 representative documents (out of 44 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: Learning from Examples, Agent Teams and the Concept of Reflection  \tAbstract: In International Journal of Pattern Recognition and AI, 10(3):251-272, 1996 Also available as GMD report #766 \n\n[Document 2] Title: Wavelet Thresholding via a Bayesian Approach  \tAbstract: We discuss a Bayesian formalism which gives rise to a type of wavelet threshold estimation in non-parametric regression. A prior distribution is imposed on the wavelet coefficients of the unknown response function, designed to capture the sparseness of wavelet expansion common to most applications. For the prior specified, the posterior median yields a thresholding procedure. Our prior model for the underlying function can be adjust\n\n[Document 3] Title: Spatial-Temporal Analysis of Temperature Using Smoothing Spline ANOVA  \t\n\n[Document 4] Title: DE-NOISING BY reconstruction f n is defined in the wavelet domain by translating all the\tAbstract: p n. We prove two results about that estimator. [Smooth]: With high probability ^ f fl n is at least as smooth as f , in any of a wide variety of smoothness measures. [Adapt]: The estimator comes nearly as close in mean square to f as any measurable estimator can come, uniformly over balls in each of two broad scales of smoothness classes. These two properties are unprecedented in several wa\n\n[Document 5] Title: Hyperplane Dynamics as a Means to Understanding Back-Propagation Learning and Network Plasticity  \tAbstract: The processing performed by a feed-forward neural network is often interpreted through use of decision hyperplanes at each layer. The adaptation process, however, is normally explained using the picture of gradient descent of an error landscape. In this paper the dynamics of the decision hyperplanes is used as the model of the adaptation process. A electro-mechanical analogy is dra\n\n[Document 6] Title: A Generalized Approximate Cross Validation for Smoothing Splines with Non-Gaussian Data 1  \t\n\n[Document 7] Title: Minimax Estimation via Wavelet Shrinkage  a pleasure to acknowledge friendly conversations with Gerard Kerkyacharian,  \tAbstract: We attempt to recover an unknown function from noisy, sampled data. Using orthonormal bases of compactly supported wavelets we develop a nonlinear method which works in the wavelet domain by simple nonlinear shrinkage of the empirical wavelet coefficients. The shrinkage can be tuned to be nearly minimax over any member of a wide range of Triebel- and Besov-type\n\n[Document 8] Title: Soft Classification, a.k.a. Risk Estimation, via Penalized Log Likelihood and Smoothing Spline Analysis of Variance  \t\n\n[Document 9] Title: Bayesian MARS  \tAbstract: A Bayesian approach to multivariate adaptive regression spline (MARS) fitting (Friedman, 1991) is proposed. This takes the form of a probability distribution over the space of possible MARS models which is explored using reversible jump Markov chain Monte Carlo methods (Green, 1995). The generated sample of MARS models produced is shown to have good predictive power when averaged and allows easy interpretation of the relative importance of predictors to the overa\n\n[Document 10] Title: A Nonparametric Bayesian Approach to Modelling Nonlinear Time Series  \tAbstract: The Bayesian multivariate adaptive regression spline (BMARS) methodology of Denison et al. (1997) is extended to cope with nonlinear time series and financial datasets. The nonlinear time series model is closely related to the adaptive spline threshold autoregressive (ASTAR) method of Lewis and Stevens (1991) while the financial models can be thought of as Bayesian versions of both the generalised and simple \n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}

@@ -1,0 +1,28 @@
+{
+ "candidates": [
+  "Learning and inference methods for Bayesian networks and probabilistic graphical models",
+  "Structure discovery and parameter estimation in directed probabilistic networks from data",
+  "Algorithms for exact and approximate inference in belief networks and graphical models"
+ ],
+ "raw": "{\"candidates\": [\"Learning and inference methods for Bayesian networks and probabilistic graphical models\", \"Structure discovery and parameter estimation in directed probabilistic networks from data\", \"Algorithms for exact and approximate inference in belief networks and graphical models\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1061,
+  "output_tokens": 54,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 377,
+ "prompt": "Below are 10 representative documents (out of 377 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: Operations for Learning with Graphical Models decomposition techniques and the demonstration that graphical models provide\tAbstract: This paper is a multidisciplinary review of empirical, statistical learning from a graphical model perspective. Well-known examples of graphical models include Bayesian networks, directed graphs representing a Markov chain, and undirected networks representing a Markov field. These graphical models are extended to model data analysis and empirical learning u\n\n[Document 2] Title: A Tutorial on Learning With Bayesian Networks  \tAbstract: Technical Report MSR-TR-95-06 \n\n[Document 3] Title: Belief Maintenance in Bayesian Networks  \t\n\n[Document 4] Title: Adaptive probabilistic networks  \tAbstract: Belief networks (or probabilistic networks) and neural networks are two forms of network representations that have been used in the development of intelligent systems in the field of artificial intelligence. Belief networks provide a concise representation of general probability distributions over a set of random variables, and facilitate exact calculation of the impact of evidence on propositions of interest. Neural networks, which represent pa\n\n[Document 5] Title: A guide to the literature on learning probabilistic networks from data  \tAbstract: This literature review discusses different methods under the general rubric of learning Bayesian networks from data, and includes some overlapping work on more general probabilistic networks. Connections are drawn between the statistical, neural network, and uncertainty communities, and between the different methodological communities, such as Bayesian, description length, and classical statistics. Basic co\n\n[Document 6] Title: Discovering Structure in Continuous Variables Using Bayesian Networks  \tAbstract: We study Bayesian networks for continuous variables using nonlinear conditional density estimators. We demonstrate that useful structures can be extracted from a data set in a self-organized way and we present sampling techniques for belief update based on \n\n[Document 7] Title: Bayesian Networks  \t\n\n[Document 8] Title: LEARNING BAYESIAN NETWORKS WITH LOCAL STRUCTURE  \tAbstract: We examine a novel addition to the known methods for learning Bayesian networks from data that improves the quality of the learned networks. Our approach explicitly represents and learns the local structure in the conditional probability distributions (CPDs) that quantify these networks. This increases the space of possible models, enabling the representation of CPDs with a variable number of parameters. The resulting learning pr\n\n[Document 9] Title: A HIERARCHICAL COMMUNITY OF EXPERTS  \tAbstract: We describe a directed acyclic graphical model that contains a hierarchy of linear units and a mechanism for dynamically selecting an appropriate subset of these units to model each observation. The non-linear selection mechanism is a hierarchy of binary units each of which gates the output of one of the linear units. There are no connections from linear units to binary units, so the generative model can be viewed as a logistic belief net (N\n\n[Document 10] Title: Recursive algorithms for approximating probabilities in graphical models  \tAbstract: MIT Computational Cognitive Science Technical Report 9604 Abstract We develop a recursive node-elimination formalism for efficiently approximating large probabilistic networks. No constraints are set on the network topologies. Yet the formalism can be straightforwardly integrated with exact methods whenever they are/become applicable. The approximations we use are controlled: they maintain consistently up\n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}

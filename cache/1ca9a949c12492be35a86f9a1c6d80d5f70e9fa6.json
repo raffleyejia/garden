@@ -1,0 +1,28 @@
+{
+ "candidates": [
+  "Stability analysis and Lyapunov functions for nonlinear control systems with saturation constraints",
+  "Control-theoretic stabilization methods for systems with input saturation and bounded actuators",
+  "Input-to-state stability characterization and feedback control design for constrained dynamical systems"
+ ],
+ "raw": "{\"candidates\": [\"Stability analysis and Lyapunov functions for nonlinear control systems with saturation constraints\", \"Control-theoretic stabilization methods for systems with input saturation and bounded actuators\", \"Input-to-state stability characterization and feedback control design for constrained dynamical systems\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1340,
+  "output_tokens": 68,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 24,
+ "prompt": "Below are 10 representative documents (out of 24 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: On Finite Gain Stabilizability of Linear Systems Subject to Input Saturation  \tAbstract: This paper deals with (global) finite-gain input/output stabilization of linear systems with saturated controls. For neutrally stable systems, it is shown that the linear feedback law suggested by the passivity approach indeed provides stability, with respect to every L p -norm. Explicit bounds on closed-loop gains are obtained, and they are related to the norms for the respective systems without satu\n\n[Document 2] Title: j  \tAbstract: So applying Corollary 4.3 to the second equation in (47), we conclude that From (38), we then get jg(y n + ~ k( y (51), we obtain jy n + ~ k( From (39) we see that the right-hand side of (54) is bounded by . Since the system _ y = A 1 y k( y )b 2 jyj ev N : (55) Now, suppose lim sup t!1 jy(t)j = &gt; 0. Then jyj ev 2. Since j k(y)j Ljyj, we have and using (56) and (57), we obtain j~yj ev 2(~-1 + -2 )L + -2 ffi : (58) (Note that if the right-hand side of (58) is 1 , then the \n\n[Document 3] Title: On the Computation of the Induced L 2 Norm of Single Input Linear Systems with Saturation  \t\n\n[Document 4] Title: GENERAL CLASSES OF CONTROL-LYAPUNOV FUNCTIONS  \tAbstract: The main result of this paper establishes the equivalence between null asymptotic controllability of nonlinear finite-dimensional control systems and the existence of continuous control-Lyapunov functions (clf's) defined by means of generalized derivatives. In this manner, one obtains a complete characterization of asymptotic controllability, applying in principle to a far wider class of systems than Artstein's Theorem (which relat\n\n[Document 5] Title: A REMARK ON ROBUST STABILIZATION OF GENERAL ASYMPTOTICALLY CONTROLLABLE SYSTEMS  \tAbstract: It was shown recently by Clarke, Ledyaev, Sontag and Subbotin that any asymptotically controllable system can be stabilized by means of a certain type of discontinuous feedback. The feedback laws constructed in that work are robust with respect to actuator errors as well as to perturbations of the system dynamics. A drawback, however, is that they may be highly sensitive to errors in the measuremen\n\n[Document 6] Title: A Smooth Converse Lyapunov Theorem for Robust Stability  \tAbstract: This paper presents a Converse Lyapunov Function Theorem motivated by robust control analysis and design. Our result is based upon, but generalizes, various aspects of well-known classical theorems. In a unified and natural manner, it (1) allows arbitrary bounded time-varying parameters in the system description, (2) deals with global asymptotic stability, (3) results in smooth (infinitely differentiable) Lyapunov functio\n\n[Document 7] Title: CONTROL-LYAPUNOV FUNCTIONS FOR TIME-VARYING SET STABILIZATION  \tAbstract: This paper shows that, for time varying systems, global asymptotic controllability to a given closed subset of the state space is equivalent to the existence of a continuous control-Lyapunov function with respect to the set. \n\n[Document 8] \tAbstract: A General Result on the Stabilization of Linear Systems Using Bounded Controls 1 ABSTRACT We present two constructions of controllers that globally stabilize linear systems subject to control saturation. We allow essentially arbitrary saturation functions. The only conditions imposed on the system are the obvious necessary ones, namely that no eigenvalues of the uncontrolled system have positive real part and that the standard stabilizability rank condition hold. One of the constructi\n\n[Document 9] Title: Input-Output Analysis of Feedback Loops with Saturation Nonlinearities  \t\n\n[Document 10] Title: New Characterizations of Input to State Stability  \tAbstract: We present new characterizations of the Input to State Stability property. As a consequence of these results, we show the equivalence between the ISS property and several (apparent) variations proposed in the literature. \n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}

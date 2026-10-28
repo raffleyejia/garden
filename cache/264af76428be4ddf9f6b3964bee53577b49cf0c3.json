@@ -1,0 +1,28 @@
+{
+ "candidates": [
+  "Minimum Message Length principle applications for Bayesian model selection and parameter estimation",
+  "Information-theoretic approaches to causal discovery, graphical models, and statistical inference",
+  "MML-based inference methods for learning probabilistic models and structure discovery"
+ ],
+ "raw": "{\"candidates\": [\"Minimum Message Length principle applications for Bayesian model selection and parameter estimation\", \"Information-theoretic approaches to causal discovery, graphical models, and statistical inference\", \"MML-based inference methods for learning probabilistic models and structure discovery\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1203,
+  "output_tokens": 59,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 73,
+ "prompt": "Below are 10 representative documents (out of 73 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: MML mixture modelling of multi-state, Poisson, von Mises circular and Gaussian distributions  \tAbstract: Minimum Message Length (MML) is an invariant Bayesian point estimation technique which is also consistent and efficient. We provide a brief overview of MML inductive inference (Wallace and Boulton (1968), Wallace and Freeman (1987)), and how it has both an information-theoretic and a Bayesian interpretation. We then outline how MML is used for statistical parameter estimation, and how \n\n[Document 2] Title: Model Selection for Consumer Loan Application Data  \tAbstract: Loan applications at banks are often long, requiring the applicant to provide large amounts of data. Is all of it necessary? Can we save the applicant some frustration and the bank some expense by using only a subset of the relevant variables? To answer this question, I have attempted to model the current loan approval process at a particular bank. I have used several model selection techniques for logistic regression, includi\n\n[Document 3] Title: Causal Discovery via MML  \tAbstract: Automating the learning of causal models from sample data is a key step toward incorporating machine learning in the automation of decision-making and reasoning under uncertainty. This paper presents a Bayesian approach to the discovery of causal models, using a Minimum Message Length (MML) method. We have developed encoding and search methods for discovering linear causal models. The initial experimental results presented in this paper show that the M\n\n[Document 4] Title: DYNAMIC CONDITIONAL INDEPENDENCE MODELS AND MARKOV CHAIN MONTE CARLO METHODS  \t\n\n[Document 5] Title: Bayesian and Information-Theoretic Priors for Bayesian Network Parameters  \tAbstract: We consider Bayesian and information-theoretic approaches for determining non-informative prior distributions in a parametric model family. The information-theoretic approaches are based on the recently modified definition of stochastic complexity by Rissanen, and on the Minimum Message Length (MML) approach by Wallace. The Bayesian alternatives include the uniform prior, and the equivalent sample size p\n\n[Document 6] Title: Hierarchical Selection Models with Applications in Meta-Analysis  \t\n\n[Document 7] Title: Decision Graphs An Extension of Decision Trees  \tAbstract: Technical Report No: 92/173 (C) Jonathan Oliver 1992 Shortened appeared in AI and Statistics 1993[14] Abstract: In this paper, we examine Decision Graphs, a generalization of decision trees. We present an inference scheme to construct decision graphs using the Minimum Message Length Principle. Empirical tests demonstrate that this scheme compares favourably with other decision tree inference schemes. This work provides a metric fo\n\n[Document 8] Title: \"Linear Dependencies Represented by Chain Graphs,\" \"Graphical Modelling With MIM,\" Manual. \"Identifying Independence in Bayesian\tAbstract: 8] Dori, D. and Tarsi, M., \"A Simple Algorithm to Construct a Consistent Extension of a Partially Oriented Graph,\" Computer Science Department, Tel-Aviv University. Also Technical Report R-185, UCLA, Cognitive Systems Laboratory, October 1992. [14] Pearl, J. and Wermuth, N., \"When Can Association Graphs Admit a Causal Interpretation?,\" UCLA, Cognitive \n\n[Document 9] Title: THE DISCOVERY OF ALGORITHMIC PROBABILITY  \t\n\n[Document 10] Title: Bayesian inference for nondecomposable graphical Gaussian models  \tAbstract: In this paper we propose a method to calculate the posterior probability of a nondecomposable graphical Gaussian model. Our proposal is based on a new device to sample from Wishart distributions, conditional on the graphical constraints. As a result, our methodology allows Bayesian model selection within the whole class of graphical Gaussian models, including nondecomposable ones.\n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}

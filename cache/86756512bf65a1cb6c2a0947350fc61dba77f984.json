@@ -1,0 +1,28 @@
+{
+ "candidates": [
+  "Neural mechanisms and computational models of biological vision and visual processing",
+  "Connectionist networks and neural theories of cognitive binding and perception",
+  "Machine learning approaches to understanding neural information processing in visual cortex"
+ ],
+ "raw": "{\"candidates\": [\"Neural mechanisms and computational models of biological vision and visual processing\", \"Connectionist networks and neural theories of cognitive binding and perception\", \"Machine learning approaches to understanding neural information processing in visual cortex\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1091,
+  "output_tokens": 48,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 88,
+ "prompt": "Below are 10 representative documents (out of 88 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: Global self organization of all known protein sequences reveals inherent biological signatures self organization method\tAbstract: A global classification of all currently known protein sequences is performed. Every protein sequence is partitioned into segments of 50 amino acids and a dynamic-programming distance is calculated between each pair of segments. This space of segments is first embedded into Euclidean space with small metric distortion. A novel self-organized cross-validated clu\n\n[Document 2] Title: A Note on Scheduling Algorithms for Processors with Lookahead  \t\n\n[Document 3] Title: Stimulus specificity in perceptual learning: a consequence of experiments that are also stimulus specific? Keywords:\t\n\n[Document 4] Title: No Free Lunch for Early Stopping  \tAbstract: We show that, with a uniform prior on hypothesis functions having the same training error, early stopping at some fixed training error above the training error minimum results in an increase in the expected generalization error. We also show that regularization methods are equivalent to early stopping with certain non-uniform prior on the early stopping solutions.\n\n[Document 5] Title: Solving the Temporal Binding Problem: A Neural Theory for Constructing and Updating Object Files  \tAbstract: Visual objects are perceived only if their parts are correctly identified and integrated. A neural network theory is proposed that seeks to explain how the human visual system binds together visual properties, dispersed over space and time, of multiple objects a problem known as the temporal binding problem [49, 30]. The proposed theory is based upon neural mechanisms that construc\n\n[Document 6] Title: A Connectionist Architecture with Inherent Systematicity  \tAbstract: For connectionist networks to be adequate for higher level cognitive activities such as natural language interpretation, they have to generalize in a way that is appropriate given the regularities of the domain. Fodor and Pylyshyn (1988) identified an important pattern of regularities in such domains, which they called systematicity. Several attempts have been made to show that connectionist networks can generalize in ac\n\n[Document 7] Title: Convergence and new operations in SDM new method for converging in the SDM memory, utilizing\tAbstract: Report R95:13 ISRN : SICS-R--95/13-SE ISSN : 0283-3638 Abstract \n\n[Document 8] Title: Information Processing in Primate Retinal Cone Pathways: A Model  \t\n\n[Document 9] Title: New Modes of Generalization in Perceptual Learning  \tAbstract: The learning of many visual perceptual tasks, such as motion discrimination, has been shown to be specific to the practiced stimulus, and new stimuli require re-learning from scratch [1-6]. This specificity, found in so many different tasks, supports the hypothesis that perceptual learning takes place in early visual cortical areas. In contrast, using a novel paradigm in motion discrimination where learning has been shown to b\n\n[Document 10] Title: Hidden Markov Modeling of simultaneously recorded cells in the Associative cortex of behaving monkeys  \tAbstract: A widely held idea regarding information processing in the brain is the cell-assembly hypothesis suggested by Hebb in 1949. According to this hypothesis, the basic unit of information processing in the brain is an assembly of cells, which can act briefly as a closed system, in response to a specific stimulus. This work presents a novel method of characterizing this supposed ac\n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}

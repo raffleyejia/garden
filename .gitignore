@@ -1,0 +1,9 @@
+data/*/*.pt
+data/*/*.csv
+data/arxiv/
+garden/__pycache__/
+.venv/
+cache_used.txt
+cache_unused/
+.DS_Store
+results/*_log.txt

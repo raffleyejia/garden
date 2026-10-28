@@ -1,0 +1,28 @@
+{
+ "candidates": [
+  "Genetic algorithms and genetic programming for optimization, learning, and automated design",
+  "Evolutionary computation techniques for solving combinatorial optimization and adaptive control problems",
+  "Evolutionary algorithms applied to neural network design, robotics, and symbolic regression"
+ ],
+ "raw": "{\"candidates\": [\"Genetic algorithms and genetic programming for optimization, learning, and automated design\", \"Evolutionary computation techniques for solving combinatorial optimization and adaptive control problems\", \"Evolutionary algorithms applied to neural network design, robotics, and symbolic regression\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1164,
+  "output_tokens": 55,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 420,
+ "prompt": "Below are 10 representative documents (out of 420 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: A Simulation of Adaptive Agents in a Hostile Environment  \tAbstract: In this paper we use the genetic programming technique to evolve programs to control an autonomous agent capable of learning how to survive in a hostile environment. In order to facilitate this goal, agents are run through random environment configurations. Randomly generated programs, which control the interaction of the agent with its environment, are recombined to form better programs. Each generation of the populatio\n\n[Document 2] Title: LIBGA: A USER-FRIENDLY WORKBENCH FOR ORDER-BASED GENETIC ALGORITHM RESEARCH  \tAbstract: Over the years there has been several packages developed that provide a workbench for genetic algorithm (GA) research. Most of these packages use the generational model inspired by GENESIS. A few have adopted the steady-state model used in Genitor. Unfortunately, they have some deficiencies when working with order-based problems such as packing, routing, and scheduling. This paper describes LibGA, whic\n\n[Document 3] Title: 20 Data Structures and Genetic Programming  two techniques for reducing run time.  \tAbstract: In real world applications, software engineers recognise the use of memory must be organised via data structures and that software using the data must be independant of the data structures' implementation details. They achieve this by using abstract data structures, such as records, files and buffers. We demonstrate that genetic programming can automatically implement simple abstract data structu\n\n[Document 4] Title: Automatic Definition of Modular Neural Networks  \t\n\n[Document 5] Title: Diplomarbeit A Genetic Algorithm for the Topological Optimization of Neural Networks  \t\n\n[Document 6] Title: An Evolutionary Approach to Combinatorial Optimization Problems  \tAbstract: The paper reports on the application of genetic algorithms, probabilistic search algorithms based on the model of organic evolution, to NP-complete combinatorial optimization problems. In particular, the subset sum, maximum cut, and minimum tardy task problems are considered. Except for the fitness function, no problem-specific changes of the genetic algorithm are required in order to achieve results of high quali\n\n[Document 7] Title: Evolving Compact Solutions in Genetic Programming: A Case Study  \tAbstract: Genetic programming (GP) is a variant of genetic algorithms where the data structures handled are trees. This makes GP especially useful for evolving functional relationships or computer programs, as both can be represented as trees. Symbolic regression is the determination of a function dependence y = g(x) that approximates a set of data points (x i ; y i ). In this paper the feasibility of symbolic regression wi\n\n[Document 8] \tAbstract: A Genetic Algorithm Tutorial Darrell Whitley Technical Report CS-93-103 (Revised) November 10, 1993 \n\n[Document 9] Title: An Artificial Life Model for Investigating the Evolution of Modularity  \tAbstract: To investigate the issue of how modularity emerges in nature, we present an Artificial Life model that allow us to reproduce on the computer both the organisms (i.e., robots that have a genotype, a nervous system, and sensory and motor organs) and the environment in which organisms live, behave and reproduce. In our simulations neural networks are evolutionarily trained to control a mobile robot designed to\n\n[Document 10] Title: EMERGENT BEHAVIOUR IN CO-EVOLUTIONARY DESIGN  \tAbstract: An important aspect of creative design is the concept of emergence. Though emergence is important, its mechanism is either not well understood or it is limited to the domain of shapes. This deficiency can be compensated by considering definitions of emergent behaviour from the Artificial Life (ALife) research community. With these new insights, it is proposed that a computational technique, called evolving representations of design \n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}

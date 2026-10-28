@@ -1,0 +1,28 @@
+{
+ "candidates": [
+  "Genetic algorithms and evolutionary computation methods for optimization and problem-solving",
+  "Selection mechanisms, genetic operators, and population dynamics in evolutionary algorithms",
+  "Applications of genetic programming and genetic algorithms to combinatorial and computational problems"
+ ],
+ "raw": "{\"candidates\": [\"Genetic algorithms and evolutionary computation methods for optimization and problem-solving\", \"Selection mechanisms, genetic operators, and population dynamics in evolutionary algorithms\", \"Applications of genetic programming and genetic algorithms to combinatorial and computational problems\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1085,
+  "output_tokens": 51,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 385,
+ "prompt": "Below are 10 representative documents (out of 385 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: A Study in Program Response and the Negative Effects of Introns in Genetic Programming  \tAbstract: The standard method of obtaining a response in tree-based genetic programming is to take the value returned by the root node. In non-tree representations, alternate methods have been explored. One alternative is to treat a specific location in indexed memory as the response value when the program terminates. The purpose of this paper is to explore the applicability of this technique to tree-\n\n[Document 2] \tAbstract: A Genetic Algorithm Tutorial Darrell Whitley Technical Report CS-93-103 (Revised) November 10, 1993 \n\n[Document 3] Title: Modeling Building-Block Interdependency  Dynamical and Evolutionary Machine Organization Group  \tAbstract: The Building-Block Hypothesis appeals to the notion of problem decomposition and the assembly of solutions from sub-solutions. Accordingly, there have been many varieties of GA test problems with a structure based on building-blocks. Many of these problems use deceptive fitness functions to model interdependency between the bits within a block. However, very few have any model of int\n\n[Document 4] Title: Evolving Networks: Using the Genetic Algorithm with Connectionist Learning  \t\n\n[Document 5] Title: Genetic Programming Estimates of Kolmogorov Complexity  \tAbstract: In this paper the problem of the Kolmogorov complexity related to binary strings is faced. We propose a Genetic Programming approach which consists in evolving a population of Lisp programs looking for the optimal program that generates a given string. This evolutionary approach has permited to overcome the intractable space and time difficulties occurring in methods which perform an approximation of the Kolmogorov complex\n\n[Document 6] Title: A GENETIC ALGORITHM FOR FRAGMENT ALLOCATION IN A DISTRIBUTED DATABASE SYSTEM  \tAbstract: In this paper we explore the distributed database allocation problem, which is intractable. We also discuss genetic algorithms and how they have been used successfully to solve combinatorial problems. Our experimental results show the GA to be far superior to the greedy heuristic in obtaining optimal and near optimal fragment placements for the allocation problem with various data sets.\n\n[Document 7] Title: Extended Selection Mechanisms in Genetic Algorithms  \tAbstract:  \n\n[Document 8] Title: Genetic Algorithms for Combinatorial Optimization: The Assembly Line Balancing Problem  \tAbstract: Genetic algorithms are one example of the use of a random element within an algorithm for combinatorial optimization. We consider the application of the genetic algorithm to a particular problem, the Assembly Line Balancing Problem. A general description of genetic algorithms is given, and their specialized use on our test-bed problems is discussed. We carry out extensive computational testi\n\n[Document 9] Title: Local Selection  \tAbstract: Local selection (LS) is a very simple selection scheme in evolutionary algorithms. Individual fitnesses are compared to a fixed threshold, rather than to each other, to decide who gets to reproduce. LS, coupled with fitness functions stemming from the consumption of shared environmental resources, maintains diversity in a way similar to fitness sharing; however it is generally more efficient than fitness sharing, and lends itself to parallel implementations for\n\n[Document 10] Title: A Comparison of Selection Schemes used in Genetic Algorithms  \tAbstract: TIK-Report Nr. 11, December 1995 Version 2 (2. Edition) \n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}

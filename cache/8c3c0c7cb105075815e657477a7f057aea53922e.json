@@ -1,0 +1,28 @@
+{
+ "candidates": [
+  "Genetic algorithms and genetic programming: operators, representation, and performance mechanisms",
+  "Evolutionary computation techniques: crossover, mutation, and fitness landscape analysis",
+  "Building blocks and development in genetic algorithm design and optimization"
+ ],
+ "raw": "{\"candidates\": [\"Genetic algorithms and genetic programming: operators, representation, and performance mechanisms\", \"Evolutionary computation techniques: crossover, mutation, and fitness landscape analysis\", \"Building blocks and development in genetic algorithm design and optimization\"]}",
+ "stop_reason": "end_turn",
+ "usage": {
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 0,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "inference_geo": "not_available",
+  "input_tokens": 1123,
+  "output_tokens": 51,
+  "output_tokens_details": null,
+  "server_tool_use": null,
+  "service_tier": "standard",
+  "speed": "standard"
+ },
+ "model": "claude-haiku-4-5",
+ "prompt_version": "v3",
+ "size": 454,
+ "prompt": "Below are 10 representative documents (out of 454 total) from one community of a citation network of machine-learning papers (title + abstract).\n\n[Document 1] Title: The Role of Development in Genetic Algorithms  \tAbstract: Technical Report Number CS94-394 Computer Science and Engineering, U.C.S.D. Abstract The developmental mechanisms transforming genotypic to phenotypic forms are typically omitted in formulations of genetic algorithms (GAs) in which these two representational spaces are identical. We argue that a careful analysis of developmental mechanisms is useful when understanding the success of several standard GA techniques, and can clarify t\n\n[Document 2] Title: Evolution of Iteration in Genetic Programming D a v d A The solution to many\tAbstract: This paper introduces the new operation of restricted iteration creation that automatically Genetic programming extends Holland's genetic algorithm to the task of automatic programming. Early work on genetic programming demonstrated that it is possible to evolve a sequence of work-performing steps in a single result-producing branch (that is, a one-part \"main\" program). The book Genetic Programming: On \n\n[Document 3] Title: The Royal Road for Genetic Algorithms: Fitness Landscapes and GA Performance  \tAbstract: Genetic algorithms (GAs) play a major role in many artificial-life systems, but there is often little detailed understanding of why the GA performs as it does, and little theoretical basis on which to characterize the types of fitness landscapes that lead to successful GA performance. In this paper we propose a strategy for addressing these issues. Our strategy consists of defining a set of features o\n\n[Document 4] Title: On the Relations Between Search and Evolutionary Algorithms  \tAbstract: Technical Report: CSRP-96-7 March 1996 Abstract Evolutionary algorithms are powerful techniques for optimisation whose operation principles are inspired by natural selection and genetics. In this paper we discuss the relation between evolutionary techniques, numerical and classical search methods and we show that all these methods are instances of a single more general search strategy, which we call the `evolutionary \n\n[Document 5] Title: Adapting Crossover in Evolutionary Algorithms  \tAbstract: One of the issues in evolutionary algorithms (EAs) is the relative importance of two search operators: mutation and crossover. Genetic algorithms (GAs) and genetic programming (GP) stress the role of crossover, while evolutionary programming (EP) and evolution strategies (ESs) stress the role of mutation. The existence of many different forms of crossover further complicates the issue. Despite theoretical analysis, it appears diffi\n\n[Document 6] Title: An Overview of Evolutionary Computation  \tAbstract: Evolutionary computation uses computational models of evolution - ary processes as key elements in the design and implementation of computer-based problem solving systems. In this paper we provide an overview of evolutionary computation, and describe several evolutionary algorithms that are currently of interest. Important similarities and di fferences are noted, which lead to a discussion of important issues that need to be resolved, an\n\n[Document 7] Title: TECHNIQUES FOR REDUCING THE DISRUPTION OF SUPERIOR BUILDING BLOCKS IN GENETIC ALGORITHMS  \t\n\n[Document 8] Title: Towards Automatic Discovery of Building Blocks in Genetic Programming  \tAbstract: This paper presents an algorithm for the discovery of building blocks in genetic programming (GP) called adaptive representation through learning (ARL). The central idea of ARL is the adaptation of the problem representation, by extending the set of terminals and functions with a set of evolvable subroutines. The set of subroutines extracts common knowledge emerging during the evolutionary process and acquir\n\n[Document 9] Title: Genetic Programming and Data Structures  \t\n\n[Document 10] Title: Using Genetic Programming to Evolve Board Evaluation Functions  \t\n\nWrite 3 alternative one-sentence descriptions (at most 20 words each) of the topic shared by this community. Each should be a noun phrase like \"algorithms for detecting cohesive communities in large attributed networks\". Be specific: avoid generic phrases such as \"research on computer science\". Do not mention the number of documents or the word \"community\".\n\nReturn only JSON: {\"candidates\": [\"...\", \"...\", \"...\"]}"
+}
