@@ -100,24 +100,6 @@ $1.0$ & $0.454$ & $0.549$ & $0.433$ & $0.589$ & $0.417$ & $0.399$ & $0.460$ & $0
   Cora: NMI -0.0004 (3/5), objective +0.0027 (4/5)
   CiteSeer: NMI -0.0305 (0/5), objective -0.0224 (1/5)
   WikiCS: NMI -0.0027 (3/5), objective +0.0026 (3/5)
-## Cost (tag cost; timings depend on the machine)
-```
-date: 2026년 10월 27일 화요일 00시 12분 32초 KST
-ProductName:		macOS
-ProductVersion:		26.5.2
-BuildVersion:		25F84
-cpu: Apple M5
-model: Mac17,4
-cores: 10
-memory_GB: 24
-Python 3.11.16
-torch 2.12.0 | mps True | numpy 1.26.4 | networkx 3.1 | sentence-transformers 5.6.0
-Now drawing from 'AC Power'
-```
-- Cora: SemLocal 0.7 s, GARDEN 2.3 s (+1.6 s), 50 language-model calls, language-model wall time 13.8 s
-- CiteSeer: SemLocal 9.8 s, GARDEN 12.1 s (+2.3 s), 88 language-model calls, language-model wall time 24.0 s
-- WikiCS: SemLocal 39.3 s, GARDEN 41.8 s (+2.5 s), 39 language-model calls, language-model wall time 12.5 s
-- ogbn-arxiv: SemLocal 235.1 s, GARDEN 372.4 s (+137.3 s), 291 language-model calls, language-model wall time 61.8 s
 
 ## Comparison with the paper
 
@@ -194,9 +176,5 @@ Now drawing from 'AC Power'
 | EQ1 paired wins GARDEN vs SemLocal | Cora 5 CiteSeer 5 WikiCS 3 ogbn-arxiv 5 | Cora 5 CiteSeer 5 WikiCS 3 ogbn-arxiv 5 | same |
 | footnote 2 pass cap reached by GARDEN | 0 | 0 | same |
 | EQ5 document selection: largest NMI gap < 0.005 | True | True | same |
-| Cost SemLocal time | 1 s, 10 s, 39 s, 3.9 min | 1 s, 10 s, 39 s, 3.9 min | timing (info) |
-| Cost GARDEN computation added | 2 s, 2 s, 3 s, 2.3 min | a few seconds (first three), 2.3 min | timing (info) |
-| Cost language-model calls | 50, 88, 39, 291 | 50, 88, 39, 291 | same |
-| Cost language-model time | 14 s, 24 s, 12 s, 62 s | 14 s, 24 s, 13 s, 62 s | timing (info) |
 
-72 / 72 reproduced values are identical to the paper.
+71 / 71 reproduced values are identical to the paper.

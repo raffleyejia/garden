@@ -9,16 +9,13 @@ and return the archived partitions.
 
 ```
 garden/        source code (see table below)
-scripts/       download_data.sh, run_all.sh (clustering protocol), reproduce_tables.sh (paper tables),
-               measure_cost.sh (running times of the Cost paragraph)
+scripts/       download_data.sh, run_all.sh (clustering protocol), reproduce_tables.sh (paper tables)
 data/          datasets (download with scripts/download_data.sh); MiniLM embedding caches for Cora/CiteSeer/WikiCS
 cache/         language-model responses keyed by the exact prompt: 11,713 description generations (Claude Haiku 4.5)
 results/       {dataset}.jsonl        one line per clustering run (metrics, settings, move statistics, LLM calls)
                desc_{dataset}.jsonl   post-hoc descriptions of the final SemLocal partitions (Table V)
                preds/                 final partitions  {dataset}_{method}_{lambda}_{seed}_{tag}.npy
                paper_tables.txt       every table and text number of Section IV, next to the value in the paper
-               environment.txt        machine and package versions of the timing runs
-               latency_bench.jsonl    language-model latency per run (summary_latency.md)
 ```
 
 | file | role |
@@ -30,8 +27,7 @@ results/       {dataset}.jsonl        one line per clustering run (metrics, sett
 | `evaluate.py` | NMI / ARI / ACC (Hungarian matching) / purity / Q_graph |
 | `run.py` | clustering CLI; appends to `results/{dataset}.jsonl` and saves the partition |
 | `describe.py` | post-hoc descriptions of saved partitions (Table V, Correct dest.) |
-| `paper_tables.py` | Tables I–VII, the numbers in the text, footnote 2 and the Cost paragraph, compared with the paper |
-| `latency_bench.py` | language-model latency of the GARDEN runs (real API calls, nothing cached) |
+| `paper_tables.py` | Tables I–VII, the numbers in the text and footnote 2, compared with the paper |
 | `prune_cache.py` | keeps in `cache/` only the entries read by the protocol |
 | `test_cache.py`, `selftest.py` | cache-consistency tests with a fake LLM; Example 1 of the paper, exact merge score, document selection. Both must print `ALL PASS` |
 
@@ -55,7 +51,6 @@ Tags in `results/`:
 | `lambda` | `garden`, λ ∈ {0, 0.1, 0.3, 0.7, 0.9, 1} | Table VII (λ = 0.5 from `main`) |
 | `ev-centroid`, `ev-random` | `garden` with `--evidence centroid` / `random` (Cora, CiteSeer) | EQ5, document selection |
 | `merge-exact` | `garden` with `--merge-score exact` (Cora, CiteSeer, WikiCS) | EQ5, merge score |
-| `cost` | `semlocal`, `garden`, one process at a time | Cost paragraph |
 
 ## Setup
 
@@ -81,7 +76,7 @@ bash scripts/reproduce_tables.sh
 
 writes `results/paper_tables.txt`: the LaTeX rows of Tables I–VII, the numbers quoted in the text of Section IV
 (paired wins, trapping ranges and standard deviations, proposal ratios, the λ trade-off, document selection and
-merge score), footnote 2, the small-community statistics of Section III-B and the Cost paragraph, followed by a
+merge score), footnote 2 and the small-community statistics of Section III-B, followed by a
 comparison of each value with the paper. The datasets must be downloaded first.
 
 **Full clustering protocol** (all methods, five seeds, λ sweep, EQ5 variants, post-hoc descriptions, tables):
@@ -115,13 +110,6 @@ The remaining hyper-parameters of Section III are constants in the code: n_min =
 `methods.py`); r0 = 40, r = 10, θ = 0.8 and 500 characters per document (`representative_docs` in `llm.py`);
 q = 3, L = 20 (`generate_candidates`); n_U = 512 (`select_candidate`); 20 node passes per iteration
 (`local_move` in `core.py`).
-
-**Running times** (Cost paragraph):
-
-```
-bash scripts/measure_cost.sh           # SemLocal and GARDEN, descriptions from the cache
-cd garden && python3 latency_bench.py  # language-model part, real API calls (needs a key)
-```
 
 ## Determinism and the language-model cache
 

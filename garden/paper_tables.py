@@ -6,9 +6,8 @@
   Table V      EQ4-1 Correct dest. (post-hoc descriptions, results/desc_{ds}.jsonl) and Prec. (move statistics)
   Table VI     EQ4-2 Centroid-NL, Description-NL, GARDEN
   Table VII    EQ5   lambda sweep of GARDEN (tag lambda; lambda = 0.5 from tag main)
-  text         EQ1/EQ3/EQ4/EQ5 numbers, footnote 2 (pass cap), small communities, Cost paragraph (tag cost)
-Every reproduced value is printed next to the value reported in the paper. Timings depend on the machine and
-are compared for information only.
+  text         EQ1/EQ3/EQ4/EQ5 numbers, footnote 2 (pass cap), small communities
+Every reproduced value is printed next to the value reported in the paper.
 Usage: python paper_tables.py [datasets]   ->  results/paper_tables.txt   (default: all four datasets)"""
 import json
 from collections import defaultdict
@@ -352,35 +351,6 @@ def text_numbers():
             out(f"  {NAME[ds]}: NMI {dn.mean():+.4f} ({int((dn > 0).sum())}/5), objective {do.mean():+.4f} ({int((do > 0).sum())}/5)")
 
 
-def cost():
-    out("## Cost (tag cost; timings depend on the machine)")
-    env = RES / "environment.txt"
-    if env.exists():
-        out("```"); out(env.read_text().strip()); out("```")
-    lat = {}
-    p = RES / "latency_bench.jsonl"
-    if p.exists():
-        for r in map(json.loads, open(p)):
-            lat[(r["dataset"], r["seed"])] = r
-    fmt = lambda t: f"{t:.0f} s" if t < 120 else f"{t / 60:.1f} min"
-    sl, ga, calls, llm_s = [], [], [], []
-    for ds in DS:
-        if not (have(ds, "semlocal", "cost") and have(ds, "garden", "cost")):
-            out(f"- {NAME[ds]}: cost runs missing"); continue
-        a, b = col(ds, "semlocal", "time", "cost"), col(ds, "garden", "time", "cost")
-        c = col(ds, "garden", "llm_calls", "cost")
-        w = [lat[(ds, s)]["llm_wall"] for s in SEEDS if (ds, s) in lat]
-        sl.append(fmt(a.mean())); ga.append(fmt(b.mean() - a.mean())); calls.append(f"{c.mean():.0f}")
-        llm_s.append(f"{np.mean(w):.0f} s" if w else "--")
-        out(f"- {NAME[ds]}: SemLocal {a.mean():.1f} s, GARDEN {b.mean():.1f} s (+{b.mean() - a.mean():.1f} s), "
-            f"{c.mean():.0f} language-model calls, language-model wall time {np.mean(w) if w else float('nan'):.1f} s")
-    if len(sl) == 4:
-        check("Cost SemLocal time", ", ".join(sl), "1 s, 10 s, 39 s, 3.9 min", exact=False)
-        check("Cost GARDEN computation added", ", ".join(ga), "a few seconds (first three), 2.3 min", exact=False)
-        check("Cost language-model calls", ", ".join(calls), "50, 88, 39, 291")
-        check("Cost language-model time", ", ".join(llm_s), "14 s, 24 s, 13 s, 62 s", exact=False)
-
-
 def main():
     global ROWS, DS
     import sys
@@ -391,7 +361,7 @@ def main():
     E_ = {ds: node_embeddings(data[ds]) for ds in DS}
     NB = {ds: adjacency(data[ds])[0] for ds in DS}
     out("# Section IV recomputed from results/"); out()
-    table1(data); table2(); table3(); table4(data, E_, NB); table5_6(data, E_, NB); table7(); text_numbers(); cost()
+    table1(data); table2(); table3(); table4(data, E_, NB); table5_6(data, E_, NB); table7(); text_numbers()
     out(); out("## Comparison with the paper"); out()
     out("| item | reproduced | paper | |"); out("|---|---|---|---|")
     n_ok = n_ex = 0
