@@ -2,8 +2,8 @@
 returns exactly K non-empty communities.
   Louvain        merge C(0) to K with graph modularity, then graph-only refinement
   SN-modularity  graph modularity weighted by within-community embedding compactness
-  SemLocal       objective (6) with centroid prototypes, adjacent-community moves only      (proto="centroid")
-  SemLocal-Desc  objective (6) with description prototypes (centroids below n_min nodes)    (proto="llm")
+  SemLocal       objective (1) with centroid prototypes, adjacent-community moves only      (proto="centroid")
+  SemLocal-Desc  objective (1) with description prototypes (centroids below n_min nodes)    (proto="llm")
   GARDEN         SemLocal + one non-local candidate when centroid and description agree     (proto="cagree")
   Centroid-NL    ... candidate from the centroid view alone                                  (proto="cexp")
   Description-NL ... candidate from the description view alone                               (proto="dexp")
@@ -64,7 +64,7 @@ def run_rdm(ds, nbrs, deg, E, K, init, lam, proto="centroid", describer=None, ma
             reliability=False, normalize=True, labels=None, verbose=False):
     """Algorithm 1 (proto="cagree") and its controlled variants. Prototypes are fixed during each local-move /
     merge phase and recomputed between phases; descriptions are reused while the node overlap stays >= tau.
-    normalize: calibrate c by (8) on C(0) (paper setting). reliability: optional retrieval-vs-permutation gate
+    normalize: calibrate c by (2) on C(0) (paper setting). reliability: optional retrieval-vs-permutation gate
     that sets lambda to 0 when the semantic signal is at chance level (not part of the paper; off by default).
     labels: ground-truth classes, used only to count move statistics (Tables V and VI), never in a decision."""
     comm, K0 = init

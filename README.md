@@ -21,7 +21,7 @@ results/       {dataset}.jsonl        one line per clustering run (metrics, sett
 | file | role |
 |---|---|
 | `data.py` | dataset loading, adjacency lists, all-MiniLM-L6-v2 embeddings (cached in `data/{dataset}/emb_minilm.npy`) |
-| `core.py` | `GraphState`; objectives `Modularity`, `SNModularity`, `RDM` (graph modularity + centroid-based semantic margin, Eq. (6)), `RDMAgree` (agreement-guided non-local candidate); `local_move`, `merge_to_k` (fixed-prototype or exact merge score) |
+| `core.py` | `GraphState`; objectives `Modularity`, `SNModularity`, `RDM` (graph modularity + centroid-based semantic margin, Eq. (1)), `RDMAgree` (agreement-guided non-local candidate); `local_move`, `merge_to_k` (fixed-prototype or exact merge score) |
 | `methods.py` | `louvain_init` (initial partition), `run_louvain_k`, `run_sn_centroid`, `run_rdm` (Algorithm 1 and its variants) |
 | `llm.py` | document selection, description generation, description scoring, lazy refresh, prompt cache |
 | `evaluate.py` | NMI / ARI / ACC (Hungarian matching) / purity / Q_graph |
@@ -37,7 +37,7 @@ results/       {dataset}.jsonl        one line per clustering run (metrics, sett
 |---|---|
 | `louvain` | Louvain |
 | `sn` | SN-modularity |
-| `semlocal` | SemLocal (objective (6), centroid prototypes, adjacent-community moves) |
+| `semlocal` | SemLocal (objective (1), centroid prototypes, adjacent-community moves) |
 | `semlocal-desc` | SemLocal-Desc (description prototypes; centroids for communities below n_min nodes) |
 | `garden` | **GARDEN** (centroid prototypes + agreement-guided non-local candidate) |
 | `centroid-nl` | Centroid-NL (non-local candidate from the centroid view alone, Table VI) |
@@ -100,7 +100,7 @@ python3 describe.py --dataset cora
 ```
 
 The defaults are the settings of the paper: λ = 0.5 (`--lam`), T = 6 (`--max-iter`), τ = 0.9 (`--lazy`),
-K = number of classes (`--K`), c calibrated by Eq. (8) (`--no-sem-norm` sets c = 1), graph-aware document
+K = number of classes (`--K`), c calibrated by Eq. (2) (`--no-sem-norm` sets c = 1), graph-aware document
 selection (`--evidence graph`), fixed-prototype merge score (`--merge-score frozen`), Claude Haiku 4.5
 (`--llm-model claude-haiku-4-5`). `--reliability` enables an optional chance-level gate on the semantic term
 that is not part of the paper; it is off by default. `--log-moves` counts proposals and non-local moves against
@@ -129,7 +129,7 @@ q = 3, L = 20 (`generate_candidates`); n_U = 512 (`select_candidate`); 20 node p
 
 `results/{dataset}.jsonl`, one row per run: `dataset, method, lam, seed, K_target, tag, time` (seconds),
 settings `lazy, evidence, merge_score, sem_norm, reliability`, metrics `K, NMI, ARI, ACC, purity, Q`, and
-`K0` (communities of the initial partition), `iters`, `sem_scale` (c), `Qsem`, `obj_cent` (objective (6) with
+`K0` (communities of the initial partition), `iters`, `sem_scale` (c), `Qsem`, `obj_cent` (objective (1) with
 the exact centroids of the final partition), `llm_calls`, `llm_batches` (requests per iteration), `first_iter`
 (communities below n_min at the start, emptied by node moves, and left after the first merge),
 `moves{proposals, proposals_nonlocal, proposals_correct, moves_nonlocal, moves_match, passes, cap_hits}`, and
