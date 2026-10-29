@@ -64,9 +64,9 @@ def run_rdm(ds, nbrs, deg, E, K, init, lam, proto="centroid", describer=None, ma
             reliability=False, normalize=True, labels=None, verbose=False):
     """Algorithm 1 (proto="cagree") and its controlled variants. Prototypes are fixed during each local-move /
     merge phase and recomputed between phases; descriptions are reused while the node overlap stays >= tau.
-    normalize: calibrate c by (2) on C(0) (paper setting). reliability: optional retrieval-vs-permutation gate
+    normalize: calibrate c by (3) on C(0) (paper setting). reliability: optional retrieval-vs-permutation gate
     that sets lambda to 0 when the semantic signal is at chance level (not part of the paper; off by default).
-    labels: ground-truth classes, used only to count move statistics (Tables V and VI), never in a decision."""
+    labels: ground-truth classes, used only to count move statistics (Fig. 3 and Table V), never in a decision."""
     comm, K0 = init
     gs = GraphState(nbrs, deg, comm, K0)
     obj = None

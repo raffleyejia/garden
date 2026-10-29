@@ -1,4 +1,4 @@
-"""Post-hoc descriptions of saved partitions, used for Table V 'Correct dest.' (EQ4-1).
+"""Post-hoc descriptions of saved partitions, used for Fig. 3 'Correct dest.' (EQ4-1).
 Descriptions are generated exactly as GARDEN generates them in the loop (same documents, prompt and candidate
 selection; Section III-B) for every community with at least n_min = 5 nodes. No LLM judge is involved.
 Usage: python describe.py --dataset cora [--method semlocal] [--tag main]

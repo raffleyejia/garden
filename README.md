@@ -13,7 +13,7 @@ scripts/       download_data.sh, run_all.sh (clustering protocol), reproduce_tab
 data/          datasets (download with scripts/download_data.sh); MiniLM embedding caches for Cora/CiteSeer/WikiCS
 cache/         language-model responses keyed by the exact prompt: 11,713 description generations (Claude Haiku 4.5)
 results/       {dataset}.jsonl        one line per clustering run (metrics, settings, move statistics, LLM calls)
-               desc_{dataset}.jsonl   post-hoc descriptions of the final SemLocal partitions (Table V)
+               desc_{dataset}.jsonl   post-hoc descriptions of the final SemLocal partitions (Fig. 3)
                preds/                 final partitions  {dataset}_{method}_{lambda}_{seed}_{tag}.npy
                paper_tables.txt       every table and text number of Section IV, next to the value in the paper
 ```
@@ -26,8 +26,8 @@ results/       {dataset}.jsonl        one line per clustering run (metrics, sett
 | `llm.py` | document selection, description generation, description scoring, lazy refresh, prompt cache |
 | `evaluate.py` | NMI / ARI / ACC (Hungarian matching) / purity / Q_graph |
 | `run.py` | clustering CLI; appends to `results/{dataset}.jsonl` and saves the partition |
-| `describe.py` | post-hoc descriptions of saved partitions (Table V, Correct dest.) |
-| `paper_tables.py` | Tables I–VII, the numbers in the text and footnote 2, compared with the paper |
+| `describe.py` | post-hoc descriptions of saved partitions (Fig. 3, Correct dest.) |
+| `paper_tables.py` | Tables I–V and Figs. 3–4, the numbers in the text and footnote 1, compared with the paper |
 | `prune_cache.py` | keeps in `cache/` only the entries read by the protocol |
 | `test_cache.py`, `selftest.py` | cache-consistency tests with a fake LLM; Example 1 of the paper, exact merge score, document selection. Both must print `ALL PASS` |
 
@@ -40,15 +40,15 @@ results/       {dataset}.jsonl        one line per clustering run (metrics, sett
 | `semlocal` | SemLocal (objective (1), centroid prototypes, adjacent-community moves) |
 | `semlocal-desc` | SemLocal-Desc (description prototypes; centroids for communities below n_min nodes) |
 | `garden` | **GARDEN** (centroid prototypes + agreement-guided non-local candidate) |
-| `centroid-nl` | Centroid-NL (non-local candidate from the centroid view alone, Table VI) |
-| `desc-nl` | Description-NL (non-local candidate from the description view alone, Table VI) |
+| `centroid-nl` | Centroid-NL (non-local candidate from the centroid view alone, Table V) |
+| `desc-nl` | Description-NL (non-local candidate from the description view alone, Table V) |
 
 Tags in `results/`:
 
 | `--tag` | runs | used for |
 |---|---|---|
-| `main` | all methods, λ = 0.5, seeds 0–4, with `--log-moves` | Tables II–VI, footnote 2 |
-| `lambda` | `garden`, λ ∈ {0, 0.1, 0.3, 0.7, 0.9, 1} | Table VII (λ = 0.5 from `main`) |
+| `main` | all methods, λ = 0.5, seeds 0–4, with `--log-moves` | Tables II–V, Fig. 3, footnote 1 |
+| `lambda` | `garden`, λ ∈ {0, 0.1, 0.3, 0.7, 0.9, 1} | Fig. 4 (λ = 0.5 from `main`) |
 | `ev-centroid`, `ev-random` | `garden` with `--evidence centroid` / `random` (Cora, CiteSeer) | EQ5, document selection |
 | `merge-exact` | `garden` with `--merge-score exact` (Cora, CiteSeer, WikiCS) | EQ5, merge score |
 
@@ -74,9 +74,9 @@ An API key (`export ANTHROPIC_API_KEY=...`) is needed only on a cache miss (see 
 bash scripts/reproduce_tables.sh
 ```
 
-writes `results/paper_tables.txt`: the LaTeX rows of Tables I–VII, the numbers quoted in the text of Section IV
+writes `results/paper_tables.txt`: the LaTeX rows of Tables I–V and the values plotted in Figs. 3–4, the numbers quoted in the text of Section IV
 (paired wins, trapping ranges and standard deviations, proposal ratios, the λ trade-off, document selection and
-merge score), footnote 2 and the small-community statistics of Section III-B, followed by a
+merge score), footnote 1 and the small-community statistics of Section III-B, followed by a
 comparison of each value with the paper. The datasets must be downloaded first.
 
 **Full clustering protocol** (all methods, five seeds, λ sweep, EQ5 variants, post-hoc descriptions, tables):
@@ -100,11 +100,11 @@ python3 describe.py --dataset cora
 ```
 
 The defaults are the settings of the paper: λ = 0.5 (`--lam`), T = 6 (`--max-iter`), τ = 0.9 (`--lazy`),
-K = number of classes (`--K`), c calibrated by Eq. (2) (`--no-sem-norm` sets c = 1), graph-aware document
+K = number of classes (`--K`), c calibrated by Eq. (3) (`--no-sem-norm` sets c = 1), graph-aware document
 selection (`--evidence graph`), fixed-prototype merge score (`--merge-score frozen`), Claude Haiku 4.5
 (`--llm-model claude-haiku-4-5`). `--reliability` enables an optional chance-level gate on the semantic term
 that is not part of the paper; it is off by default. `--log-moves` counts proposals and non-local moves against
-the ground truth (Tables V and VI); the labels never enter a decision.
+the ground truth (Fig. 3 and Table V); the labels never enter a decision.
 
 The remaining hyper-parameters of Section III are constants in the code: n_min = 5 (`min_llm_size` in
 `methods.py`); r0 = 40, r = 10, θ = 0.8 and 500 characters per document (`representative_docs` in `llm.py`);

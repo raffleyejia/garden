@@ -50,14 +50,14 @@ WikiCS & $10.3\%$ & $33.6\%$ & $19.6\%$ & $32.9\%$ \\
 ogbn-arxiv & $19.9\%$ & $47.7\%$ & $29.5\%$ & $28.8\%$ \\
 ```
 - std over seeds: trapping rates at most 1.6% (CiteSeer), fixed rate at most 4.8% (WikiCS)
-## Table V (EQ4-1)
+## Fig. 3 (EQ4-1)
 ```
 Cora & $67.2$ & $47.8$ & $43.1$ & $35.1$ & $40.6$ \\
 CiteSeer & $68.8$ & $53.6$ & $51.5$ & $44.1$ & $56.2$ \\
 WikiCS & $50.4$ & $30.4$ & $29.7$ & $20.1$ & $20.3$ \\
 ogbn-arxiv & $27.5$ & $21.3$ & $36.4$ & $26.1$ & $39.7$ \\
 ```
-## Table VI (EQ4-2)
+## Table V (EQ4-2)
 ```
 Cora & Centroid-NL & $10,778$ & $337$ & $64.0$ & $0.556$ & $0.708$ \\
  & Desc.-NL & $21,647$ & $247$ & $62.6$ & $0.554$ & $0.713$ \\
@@ -73,7 +73,7 @@ ogbn-arxiv & Centroid-NL & $1,978,914$ & $57,235$ & $40.0$ & $0.482$ & $0.648$ \
  & GARDEN & $808,412$ & $33,025$ & $42.0$ & $0.478$ & $0.655$ \\
 ```
 - GARDEN proposals as % of Centroid-NL: 49.1, 52.8, 40.0, 40.9; of Desc.-NL: 24.4, 31.6, 15.4, 16.2
-## Table VII (EQ5, bold = column maximum)
+## Fig. 4 (EQ5, bold = column maximum)
 ```
 $0.0$ & $0.378$ & $0.767$ & $0.141$ & $0.789$ & $0.394$ & $\mathbf{0.644}$ & $0.397$ & $\mathbf{0.712}$ \\
 $0.1$ & $0.445$ & $\mathbf{0.768}$ & $0.205$ & $\mathbf{0.793}$ & $0.449$ & $0.643$ & $0.423$ & $0.707$ \\
@@ -86,7 +86,7 @@ $1.0$ & $0.454$ & $0.549$ & $0.433$ & $0.589$ & $0.417$ & $0.399$ & $0.460$ & $0
 - mean NMI loss to the best lambda: 0.0: 0.1671, 0.1: 0.1146, 0.3: 0.0663, 0.5: 0.0150, 0.7: 0.0137, 0.9: 0.0389, 1.0: 0.0534
 ## Text numbers
 - EQ1 GARDEN > SemLocal in NMI (seeds of 5): {'Cora': 5, 'CiteSeer': 5, 'WikiCS': 3, 'ogbn-arxiv': 5}
-- footnote 2: GARDEN LocalMove calls that used all 20 passes: 0 of 118
+- footnote 1: GARDEN LocalMove calls that used all 20 passes: 0 of 118
 - communities below n_min = 5 nodes in the first GARDEN iteration (per seed: at C(0) -> emptied by moves -> left after merge):
   Cora: 70->0->0, 70->0->0, 70->0->0, 70->0->0, 70->0->0
   CiteSeer: 431->0->0, 431->0->0, 431->0->0, 431->0->0, 431->0->0
@@ -139,22 +139,22 @@ $1.0$ & $0.454$ & $0.549$ & $0.433$ & $0.589$ & $0.417$ & $0.399$ & $0.460$ & $0
 | Table IV ogbn-arxiv | 19.9 47.7 29.5 28.8 | 19.9 47.7 29.5 28.8 | same |
 | EQ3 std of trapping rates | 1.6 CiteSeer | 1.6 CiteSeer | same |
 | EQ3 std of fixed rate | 4.8 WikiCS | 4.8 WikiCS | same |
-| Table V Cora | 67.2 47.8 43.1 35.1 40.6 | 67.2 47.8 43.1 35.1 40.6 | same |
-| Table V CiteSeer | 68.8 53.6 51.5 44.1 56.2 | 68.8 53.6 51.5 44.1 56.2 | same |
-| Table V WikiCS | 50.4 30.4 29.7 20.1 20.3 | 50.4 30.4 29.7 20.1 20.3 | same |
-| Table V ogbn-arxiv | 27.5 21.3 36.4 26.1 39.7 | 27.5 21.3 36.4 26.1 39.7 | same |
-| Table VI Cora Centroid-NL | 10,778 337 64.0 0.556 0.708 | 10,778 337 64.0 0.556 0.708 | same |
-| Table VI Cora Desc.-NL | 21,647 247 62.6 0.554 0.713 | 21,647 247 62.6 0.554 0.713 | same |
-| Table VI Cora GARDEN | 5,292 220 62.0 0.562 0.715 | 5,292 220 62.0 0.562 0.715 | same |
-| Table VI CiteSeer Centroid-NL | 22,965 576 62.3 0.404 0.757 | 22,965 576 62.3 0.404 0.757 | same |
-| Table VI CiteSeer Desc.-NL | 38,444 453 66.6 0.402 0.747 | 38,444 453 66.6 0.402 0.747 | same |
-| Table VI CiteSeer GARDEN | 12,137 439 71.2 0.418 0.750 | 12,137 439 71.2 0.418 0.750 | same |
-| Table VI WikiCS Centroid-NL | 49,644 2,143 40.6 0.455 0.611 | 49,644 2,143 40.6 0.455 0.611 | same |
-| Table VI WikiCS Desc.-NL | 128,551 1,126 33.7 0.463 0.612 | 128,551 1,126 33.7 0.463 0.612 | same |
-| Table VI WikiCS GARDEN | 19,857 881 38.0 0.462 0.613 | 19,857 881 38.0 0.462 0.613 | same |
-| Table VI ogbn-arxiv Centroid-NL | 1,978,914 57,235 40.0 0.482 0.648 | 1,978,914 57,235 40.0 0.482 0.648 | same |
-| Table VI ogbn-arxiv Desc.-NL | 4,998,081 41,683 40.1 0.482 0.650 | 4,998,081 41,683 40.1 0.482 0.650 | same |
-| Table VI ogbn-arxiv GARDEN | 808,412 33,025 42.0 0.478 0.655 | 808,412 33,025 42.0 0.478 0.655 | same |
+| Fig. 3 Cora | 67.2 47.8 43.1 35.1 40.6 | 67.2 47.8 43.1 35.1 40.6 | same |
+| Fig. 3 CiteSeer | 68.8 53.6 51.5 44.1 56.2 | 68.8 53.6 51.5 44.1 56.2 | same |
+| Fig. 3 WikiCS | 50.4 30.4 29.7 20.1 20.3 | 50.4 30.4 29.7 20.1 20.3 | same |
+| Fig. 3 ogbn-arxiv | 27.5 21.3 36.4 26.1 39.7 | 27.5 21.3 36.4 26.1 39.7 | same |
+| Table V Cora Centroid-NL | 10,778 337 64.0 0.556 0.708 | 10,778 337 64.0 0.556 0.708 | same |
+| Table V Cora Desc.-NL | 21,647 247 62.6 0.554 0.713 | 21,647 247 62.6 0.554 0.713 | same |
+| Table V Cora GARDEN | 5,292 220 62.0 0.562 0.715 | 5,292 220 62.0 0.562 0.715 | same |
+| Table V CiteSeer Centroid-NL | 22,965 576 62.3 0.404 0.757 | 22,965 576 62.3 0.404 0.757 | same |
+| Table V CiteSeer Desc.-NL | 38,444 453 66.6 0.402 0.747 | 38,444 453 66.6 0.402 0.747 | same |
+| Table V CiteSeer GARDEN | 12,137 439 71.2 0.418 0.750 | 12,137 439 71.2 0.418 0.750 | same |
+| Table V WikiCS Centroid-NL | 49,644 2,143 40.6 0.455 0.611 | 49,644 2,143 40.6 0.455 0.611 | same |
+| Table V WikiCS Desc.-NL | 128,551 1,126 33.7 0.463 0.612 | 128,551 1,126 33.7 0.463 0.612 | same |
+| Table V WikiCS GARDEN | 19,857 881 38.0 0.462 0.613 | 19,857 881 38.0 0.462 0.613 | same |
+| Table V ogbn-arxiv Centroid-NL | 1,978,914 57,235 40.0 0.482 0.648 | 1,978,914 57,235 40.0 0.482 0.648 | same |
+| Table V ogbn-arxiv Desc.-NL | 4,998,081 41,683 40.1 0.482 0.650 | 4,998,081 41,683 40.1 0.482 0.650 | same |
+| Table V ogbn-arxiv GARDEN | 808,412 33,025 42.0 0.478 0.655 | 808,412 33,025 42.0 0.478 0.655 | same |
 | EQ4-2 proposals vs Centroid-NL | 40-53% | 40-53% | same |
 | EQ4-2 proposals vs Desc.-NL | 15-32% | 15-32% | same |
 | EQ4-2 fewest non-local moves | Cora, CiteSeer, WikiCS, ogbn-arxiv | Cora, CiteSeer, WikiCS, ogbn-arxiv | same |
@@ -162,19 +162,19 @@ $1.0$ & $0.454$ & $0.549$ & $0.433$ & $0.589$ & $0.417$ & $0.399$ & $0.460$ & $0
 | EQ4-2 highest mean Q_graph | Cora, WikiCS, ogbn-arxiv | Cora, WikiCS, ogbn-arxiv | same |
 | EQ4-1 Prec. GARDEN > Desc.-NL | Cora, CiteSeer, WikiCS, ogbn-arxiv | Cora, CiteSeer, WikiCS, ogbn-arxiv | same |
 | EQ4-1 Prec. GARDEN > Centroid-NL | CiteSeer, ogbn-arxiv | CiteSeer, ogbn-arxiv | same |
-| Table VII lambda = 0.0 | 0.378 0.767 0.141 0.789 0.394 0.644 0.397 0.712 | 0.378 0.767 0.141 0.789 0.394 0.644 0.397 0.712 | same |
-| Table VII lambda = 0.1 | 0.445 0.768 0.205 0.793 0.449 0.643 0.423 0.707 | 0.445 0.768 0.205 0.793 0.449 0.643 0.423 0.707 | same |
-| Table VII lambda = 0.3 | 0.528 0.753 0.244 0.783 0.466 0.629 0.476 0.686 | 0.528 0.753 0.244 0.783 0.466 0.629 0.476 0.686 | same |
-| Table VII lambda = 0.5 | 0.562 0.715 0.418 0.750 0.462 0.613 0.478 0.655 | 0.562 0.715 0.418 0.750 0.462 0.613 0.478 0.655 | same |
-| Table VII lambda = 0.7 | 0.522 0.657 0.470 0.698 0.451 0.573 0.481 0.606 | 0.522 0.657 0.470 0.698 0.451 0.573 0.481 0.606 | same |
-| Table VII lambda = 0.9 | 0.485 0.600 0.440 0.628 0.433 0.445 0.466 0.552 | 0.485 0.600 0.440 0.628 0.433 0.445 0.466 0.552 | same |
-| Table VII lambda = 1.0 | 0.454 0.549 0.433 0.589 0.417 0.399 0.460 0.498 | 0.454 0.549 0.433 0.589 0.417 0.399 0.460 0.498 | same |
+| Fig. 4 lambda = 0.0 | 0.378 0.767 0.141 0.789 0.394 0.644 0.397 0.712 | 0.378 0.767 0.141 0.789 0.394 0.644 0.397 0.712 | same |
+| Fig. 4 lambda = 0.1 | 0.445 0.768 0.205 0.793 0.449 0.643 0.423 0.707 | 0.445 0.768 0.205 0.793 0.449 0.643 0.423 0.707 | same |
+| Fig. 4 lambda = 0.3 | 0.528 0.753 0.244 0.783 0.466 0.629 0.476 0.686 | 0.528 0.753 0.244 0.783 0.466 0.629 0.476 0.686 | same |
+| Fig. 4 lambda = 0.5 | 0.562 0.715 0.418 0.750 0.462 0.613 0.478 0.655 | 0.562 0.715 0.418 0.750 0.462 0.613 0.478 0.655 | same |
+| Fig. 4 lambda = 0.7 | 0.522 0.657 0.470 0.698 0.451 0.573 0.481 0.606 | 0.522 0.657 0.470 0.698 0.451 0.573 0.481 0.606 | same |
+| Fig. 4 lambda = 0.9 | 0.485 0.600 0.440 0.628 0.433 0.445 0.466 0.552 | 0.485 0.600 0.440 0.628 0.433 0.445 0.466 0.552 | same |
+| Fig. 4 lambda = 1.0 | 0.454 0.549 0.433 0.589 0.417 0.399 0.460 0.498 | 0.454 0.549 0.433 0.589 0.417 0.399 0.460 0.498 | same |
 | EQ5 NMI lowest at lambda = 0 | True | True | same |
 | EQ5 NMI peak lambda range | 0.3-0.7 | 0.3-0.7 | same |
 | EQ5 smallest mean NMI loss | 0.7 | 0.7 | same |
 | EQ5 Q_graph drop 0.5 -> 0.7 | 0.04-0.06 | 0.04-0.06 | same |
 | EQ1 paired wins GARDEN vs SemLocal | Cora 5 CiteSeer 5 WikiCS 3 ogbn-arxiv 5 | Cora 5 CiteSeer 5 WikiCS 3 ogbn-arxiv 5 | same |
-| footnote 2 pass cap reached by GARDEN | 0 | 0 | same |
+| footnote 1 pass cap reached by GARDEN | 0 | 0 | same |
 | EQ5 document selection: largest NMI gap < 0.005 | True | True | same |
 
 71 / 71 reproduced values are identical to the paper.

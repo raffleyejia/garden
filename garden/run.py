@@ -4,7 +4,7 @@ the partition to results/preds/{dataset}_{method}_{lambda}_{seed}_{tag}.npy.
 Usage: python run.py --dataset cora --methods louvain,sn,semlocal,semlocal-desc,garden,centroid-nl,desc-nl --seed 0
 Methods (paper name):  louvain (Louvain), sn (SN-modularity), semlocal (SemLocal), semlocal-desc (SemLocal-Desc),
                        garden (GARDEN), centroid-nl (Centroid-NL), desc-nl (Description-NL)
-Defaults follow the paper: lambda = 0.5, T = 6, tau = 0.9, c calibrated by (2), graph-aware document selection,
+Defaults follow the paper: lambda = 0.5, T = 6, tau = 0.9, c calibrated by (3), graph-aware document selection,
 fixed-prototype merge score."""
 import argparse
 import json
@@ -46,9 +46,9 @@ def main():
                     help="EQ5: documents offered to the language model (graph = paper)")
     ap.add_argument("--merge-score", default="frozen", choices=["frozen", "exact"],
                     help="EQ5: prototype of a candidate merged community (frozen = paper's fixed-prototype surrogate)")
-    ap.add_argument("--no-sem-norm", action="store_true", help="use c = 1 instead of the calibration (2)")
+    ap.add_argument("--no-sem-norm", action="store_true", help="use c = 1 instead of the calibration (3)")
     ap.add_argument("--reliability", action="store_true", help="optional chance-level gate on the semantic term (not in the paper)")
-    ap.add_argument("--log-moves", action="store_true", help="count proposals / non-local moves against ground truth (Tables V, VI)")
+    ap.add_argument("--log-moves", action="store_true", help="count proposals / non-local moves against ground truth (Fig. 3, Table V)")
     ap.add_argument("--out", default=None, help="output jsonl (default: results/{dataset}.jsonl)")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()

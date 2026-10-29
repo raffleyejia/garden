@@ -3,10 +3,10 @@
   Table II     EQ1   Louvain, SN-modularity, SemLocal, GARDEN (tag main)
   Table III    EQ2   SemLocal vs SemLocal-Desc
   Table IV     EQ3   structural trapping in the final SemLocal partitions, fixed by GARDEN
-  Table V      EQ4-1 Correct dest. (post-hoc descriptions, results/desc_{ds}.jsonl) and Prec. (move statistics)
-  Table VI     EQ4-2 Centroid-NL, Description-NL, GARDEN
-  Table VII    EQ5   lambda sweep of GARDEN (tag lambda; lambda = 0.5 from tag main)
-  text         EQ1/EQ3/EQ4/EQ5 numbers, footnote 2 (pass cap), small communities
+  Fig. 3       EQ4-1 Correct dest. (post-hoc descriptions, results/desc_{ds}.jsonl) and Prec. (move statistics)
+  Table V      EQ4-2 Centroid-NL, Description-NL, GARDEN
+  Fig. 4       EQ5   lambda sweep of GARDEN (tag lambda; lambda = 0.5 from tag main)
+  text         EQ1/EQ3/EQ4/EQ5 numbers, footnote 1 (pass cap), small communities
 Every reproduced value is printed next to the value reported in the paper.
 Usage: python paper_tables.py [datasets]   ->  results/paper_tables.txt   (default: all four datasets)"""
 import json
@@ -152,7 +152,7 @@ def trapping(y, E, nbrs, before, after):
 
 
 def correct_dest(y, E, nbrs, comm, texts, encode):
-    """Table V 'Correct dest.' for one seed: structurally trapped residual errors of a SemLocal partition, split by
+    """Fig. 3 'Correct dest.' for one seed: structurally trapped residual errors of a SemLocal partition, split by
     whether the nearest description (over all described communities) is the centroid-preferred community."""
     trapped, pref = trapped_mask(E, nbrs, comm)
     maj = majority(y, comm)
@@ -237,7 +237,7 @@ def prec_match(ds, m):
 def table5_6(data, E_, NB):
     from data import encode
     V = {(ds, m): prec_match(ds, m) for ds in DS for m in NL if have(ds, m)}
-    out("## Table V (EQ4-1)"); out("```")
+    out("## Fig. 3 (EQ4-1)"); out("```")
     for ds in DS:
         y = np.asarray(data[ds]["y"]); desc = {}
         p = RES / f"desc_{ds}.jsonl"
@@ -253,9 +253,9 @@ def table5_6(data, E_, NB):
         A, D = 100 * t[1] / max(t[0], 1), 100 * t[3] / max(t[2], 1)
         cells = [f"{A:.1f}", f"{D:.1f}"] + [f"{V[(ds, m)]['prec']:.1f}" if (ds, m) in V else "--" for m in NL]
         out(f"{NAME[ds]} & " + " & ".join(f"${c}$" for c in cells) + " \\\\")
-        check(f"Table V {NAME[ds]}", " ".join(cells), P_T5[ds])
+        check(f"Fig. 3 {NAME[ds]}", " ".join(cells), P_T5[ds])
     out("```")
-    out("## Table VI (EQ4-2)"); out("```")
+    out("## Table V (EQ4-2)"); out("```")
     for ds in DS:
         for i, m in enumerate(NL):
             if (ds, m) not in V:
@@ -263,7 +263,7 @@ def table5_6(data, E_, NB):
             v = V[(ds, m)]
             got = f"{v['prop']:,.0f} {v['moves']:,.0f} {v['match']:.1f} {v['nmi']:.3f} {v['q']:.3f}"
             out(f"{NAME[ds] if i == 0 else ''} & {NL_LAB[m]} & " + " & ".join(f"${c}$" for c in got.split()) + " \\\\")
-            check(f"Table VI {NAME[ds]} {NL_LAB[m]}", got, P_T6[ds][m])
+            check(f"Table V {NAME[ds]} {NL_LAB[m]}", got, P_T6[ds][m])
     out("```")
     if all((ds, m) in V for ds in DS for m in NL):
         rc = [100 * V[(ds, "garden")]["prop"] / V[(ds, "centroid-nl")]["prop"] for ds in DS]
@@ -290,7 +290,7 @@ def table7():
             tag = "main" if lam == 0.5 else "lambda"
             if have(ds, "garden", tag, lam):
                 T[(ds, lam)] = (col(ds, "garden", "NMI", tag, lam).mean(), col(ds, "garden", "Q", tag, lam).mean())
-    out("## Table VII (EQ5, bold = column maximum)"); out("```")
+    out("## Fig. 4 (EQ5, bold = column maximum)"); out("```")
     for lam in GRID:
         if not all((ds, lam) in T for ds in DS):
             out(f"% lambda = {lam}: runs missing"); continue
@@ -301,7 +301,7 @@ def table7():
                 best = max(f"{T[(ds, l)][k]:.3f}" for l in GRID if (ds, l) in T)
                 cells.append(f"$\\mathbf{{{s}}}$" if s == best else f"${s}$"); plain.append(s)
         out(f"${lam:.1f}$ & " + " & ".join(cells) + " \\\\")
-        check(f"Table VII lambda = {lam}", " ".join(plain), sub(P_T7[lam], 2))
+        check(f"Fig. 4 lambda = {lam}", " ".join(plain), sub(P_T7[lam], 2))
     out("```")
     if len(T) == len(DS) * len(GRID):
         best = {ds: max(T[(ds, l)][0] for l in GRID) for ds in DS}
@@ -325,8 +325,8 @@ def text_numbers():
           "Cora 5 CiteSeer 5 WikiCS 3 ogbn-arxiv 5")
     caps = sum(runs(ds, "garden")[s]["moves"]["cap_hits"] for ds in DS if have(ds, "garden") for s in SEEDS)
     calls = sum(len(runs(ds, "garden")[s]["moves"]["passes"]) for ds in DS if have(ds, "garden") for s in SEEDS)
-    out(f"- footnote 2: GARDEN LocalMove calls that used all 20 passes: {caps} of {calls}")
-    check("footnote 2 pass cap reached by GARDEN", str(caps), "0")
+    out(f"- footnote 1: GARDEN LocalMove calls that used all 20 passes: {caps} of {calls}")
+    check("footnote 1 pass cap reached by GARDEN", str(caps), "0")
     out("- communities below n_min = 5 nodes in the first GARDEN iteration (per seed: at C(0) -> emptied by moves -> left after merge):")
     for ds in DS:
         if have(ds, "garden"):

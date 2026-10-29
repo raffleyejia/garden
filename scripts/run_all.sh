@@ -23,12 +23,12 @@ python3 selftest.py cora
 for D in $DATASETS; do
   for s in $SEEDS; do
     if done_run "${D}_desc-nl_0.5_${s}_main.npy"; then stamp "$D seed $s main: done, skipped"; else
-      stamp "$D seed $s main: Tables II-VI"
+      stamp "$D seed $s main: Tables II-V, Fig. 3"
       python3 run.py --dataset $D --seed $s --tag main --log-moves \
         --methods louvain,sn,semlocal,semlocal-desc,garden,centroid-nl,desc-nl
     fi
     if done_run "${D}_garden_1.0_${s}_lambda.npy"; then stamp "$D seed $s lambda: done, skipped"; else
-      stamp "$D seed $s lambda sweep: Table VII"
+      stamp "$D seed $s lambda sweep: Fig. 4"
       python3 run.py --dataset $D --seed $s --tag lambda --methods garden --lam 0.0 0.1 0.3 0.7 0.9 1.0
     fi
     if [ $D = cora ] || [ $D = citeseer ]; then
@@ -43,7 +43,7 @@ for D in $DATASETS; do
       python3 run.py --dataset $D --seed $s --tag merge-exact --methods garden --merge-score exact
     fi
   done
-  stamp "$D post-hoc descriptions of the SemLocal partitions: Table V"
+  stamp "$D post-hoc descriptions of the SemLocal partitions: Fig. 3"
   python3 describe.py --dataset $D
 done
 
