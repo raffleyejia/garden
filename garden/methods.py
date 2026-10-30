@@ -124,6 +124,12 @@ def run_rdm(ds, nbrs, deg, E, K, init, lam, proto="centroid", describer=None, ma
         if prev is not None and np.array_equal(cur, prev):
             break
         prev = cur
+    # Algorithm 1, lines 16-18 (if t = T): describe the returned partition under the same tau rule. Placed after the
+    # loop, so it also runs after an early stop (line 14); the partition is then the one described at the start of
+    # that iteration, every overlap is 1, and no description is regenerated (the last llm_batches entry is 0).
+    if describer is not None:
+        alive = gs.alive()
+        describer.update(gs.comm, alive[gs.size[alive] >= min_llm_size])
     info["Qsem"] = obj.sem_value()
     info["moves"] = {k: v for k, v in stats.items() if k != "y"}
     pred = gs.relabel()

@@ -11,7 +11,7 @@ and return the archived partitions.
 garden/        source code (see table below)
 scripts/       download_data.sh, run_all.sh (clustering protocol), reproduce_tables.sh (paper tables)
 data/          datasets (download with scripts/download_data.sh); MiniLM embedding caches for Cora/CiteSeer/WikiCS
-cache/         language-model responses keyed by the exact prompt: 11,713 description generations (Claude Haiku 4.5)
+cache/         language-model responses keyed by the exact prompt: 12,889 description generations (Claude Haiku 4.5)
 results/       {dataset}.jsonl        one line per clustering run (metrics, settings, move statistics, LLM calls)
                desc_{dataset}.jsonl   post-hoc descriptions of the final SemLocal partitions (Fig. 3)
                preds/                 final partitions  {dataset}_{method}_{lambda}_{seed}_{tag}.npy
@@ -130,7 +130,7 @@ q = 3, L = 20 (`generate_candidates`); n_U = 512 (`select_candidate`); 20 node p
 `results/{dataset}.jsonl`, one row per run: `dataset, method, lam, seed, K_target, tag, time` (seconds),
 settings `lazy, evidence, merge_score, sem_norm, reliability`, metrics `K, NMI, ARI, ACC, purity, Q`, and
 `K0` (communities of the initial partition), `iters`, `sem_scale` (c), `Qsem`, `obj_cent` (objective (1) with
-the exact centroids of the final partition), `llm_calls`, `llm_batches` (requests per iteration), `first_iter`
+the exact centroids of the final partition), `llm_calls`, `llm_batches` (requests per iteration; the last entry is the final update of Algorithm 1, lines 16-18, which is 0 when the loop stops early), `first_iter`
 (communities below n_min at the start, emptied by node moves, and left after the first merge),
 `moves{proposals, proposals_nonlocal, proposals_correct, moves_nonlocal, moves_match, passes, cap_hits}`, and
 `descriptions` (final description of each community).
