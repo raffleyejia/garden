@@ -73,6 +73,7 @@ def run_rdm(ds, nbrs, deg, E, K, init, lam, proto="centroid", describer=None, ma
     info = {"K0": K0, "iters": 0, "llm_calls": 0}
     stats = new_move_stats(labels)
     prev = None
+    stopped_early = False
     for it in range(max_iter):
         alive = gs.alive()
         if proto == "centroid":
@@ -122,12 +123,13 @@ def run_rdm(ds, nbrs, deg, E, K, init, lam, proto="centroid", describer=None, ma
         info["iters"] = it + 1
         cur = gs.comm.copy()
         if prev is not None and np.array_equal(cur, prev):
+            stopped_early = True                      # Algorithm 1, line 14
             break
         prev = cur
-    # Algorithm 1, lines 16-18 (if t = T): describe the returned partition under the same tau rule. Placed after the
-    # loop, so it also runs after an early stop (line 14); the partition is then the one described at the start of
-    # that iteration, every overlap is 1, and no description is regenerated (the last llm_batches entry is 0).
-    if describer is not None:
+    # Algorithm 1, lines 16-18: after the last iteration (t = T), describe the returned partition under the same
+    # tau rule. After an early stop (line 14) the returned partition is the one described at the start of that
+    # iteration, so no update is needed.
+    if describer is not None and not stopped_early:
         alive = gs.alive()
         describer.update(gs.comm, alive[gs.size[alive] >= min_llm_size])
     info["Qsem"] = obj.sem_value()

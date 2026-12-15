@@ -130,7 +130,7 @@ q = 3, L = 20 (`generate_candidates`); n_U = 512 (`select_candidate`); 20 node p
 `results/{dataset}.jsonl`, one row per run: `dataset, method, lam, seed, K_target, tag, time` (seconds),
 settings `lazy, evidence, merge_score, sem_norm, reliability`, metrics `K, NMI, ARI, ACC, purity, Q`, and
 `K0` (communities of the initial partition), `iters`, `sem_scale` (c), `Qsem`, `obj_cent` (objective (1) with
-the exact centroids of the final partition), `llm_calls`, `llm_batches` (requests per iteration; the last entry is the final update of Algorithm 1, lines 16-18, which is 0 when the loop stops early), `first_iter`
+the exact centroids of the final partition), `llm_calls`, `llm_batches` (requests per iteration; when the loop ends at t = T without stopping at line 14, the last entry is the final update of Algorithm 1, lines 16-18), `first_iter`
 (communities below n_min at the start, emptied by node moves, and left after the first merge),
 `moves{proposals, proposals_nonlocal, proposals_correct, moves_nonlocal, moves_match, passes, cap_hits}`, and
 `descriptions` (final description of each community).
